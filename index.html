@@ -73,7 +73,7 @@ button.link{background:none;text-align:left}
 <body>
 <header><h1>New Business Milestones</h1><p class="lead" id="lead" aria-live="polite"></p><p class="soft" id="sub"></p></header>
 <main>
-<section><h2>The steps</h2><p class="soft">What each one costs, how long it takes, and your honest guess that it works.</p><div id="stages"></div><div class="row" style="margin-top:12px"><button id="add">Add a step</button></div></section>
+<section><h2>The steps</h2><p class="soft">What each one costs, how long it takes, and your honest guess that it works.</p><div id="stages"></div><div class="row" style="margin-top:12px"><button id="add">Add a step</button><button id="swap"></button></div></section>
 <section class="panel"><h2>If every step works</h2><div class="fields" id="payoff" style="margin-top:12px"></div></section>
 <section><h2>Same idea, two ways to fund it</h2><p class="soft">Average outcome in today's money.</p><div id="two"></div><p class="note" id="why"></p></section>
 <section><h2>At each milestone</h2><p class="soft">Would you still pay for the next step?</p><div id="gates"></div></section>
@@ -223,6 +223,11 @@ function render() {
 }
 $('#stages').onclick = e => { const i = e.target.dataset.del; if (i === undefined) return; if (state.stages.length > 1) state.stages.splice(i, 1); drawInputs(); render(); };
 $('#add').onclick = () => { if (state.stages.length < 8) state.stages.push({name: 'Next step', cost: 500000, months: 6, chance: 80}); drawInputs(); render(); };
+// Two made-up examples. The button loads the one that isn't showing.
+const SAMPLES = [{label: 'Load the bigger company', ...JSON.parse(JSON.stringify(state))}, {label: "Load Maria's idea", profit: 300000, years: 5, rate: 12, stages: [{name: 'Ask 50 families', cost: 4000, months: 1, chance: 60}, {name: 'Try ten patients', cost: 26000, months: 3, chance: 50}, {name: 'One area', cost: 80000, months: 6, chance: 60}, {name: 'Everywhere', cost: 190000, months: 6, chance: 85}]}];
+let other = 1;
+$('#swap').textContent = SAMPLES[other].label;
+$('#swap').onclick = () => { const {label, ...next} = JSON.parse(JSON.stringify(SAMPLES[other])); Object.assign(state, next); other = 1 - other; $('#swap').textContent = SAMPLES[other].label; drawInputs(); render(); };
 drawInputs(); bind(state, render); render();
 </script>
 </body>
